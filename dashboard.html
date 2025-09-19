@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ptaho Pay - Dashboard</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+    <link rel="stylesheet" href="styles/card-design.css">
+</head>
+
+<body>
+    <div class="mobile-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <img src="assets/logo.png" alt="Ptaho Pay" class="app-logo">
+                <span class="app-name">pay</span>
+            </div>
+            <div class="header-right">
+                <div class="notification-icon">🔔</div>
+                <div class="profile-avatar">
+                    <img src="https://via.placeholder.com/32x32/4A90E2/FFFFFF?text=U" alt="Profile">
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Balance Card -->
+            <div class="balance-card">
+                <div class="balance-left">
+                    <button class="view-balance-btn" onclick="toggleBalance()">
+                        <span class="eye-icon">👁</span>
+                        <span>View Balance</span>
+                    </button>
+                    <div class="balance-amount" id="balanceAmount">৳ ****</div>
+                </div>
+                <button class="add-money-btn">Add Money</button>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <div class="action-item">
+                    <div class="action-icon send-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M7 17L17 7M17 7H7M17 7V17" stroke="white" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <span>Send</span>
+                </div>
+                <div class="action-item">
+                    <div class="action-icon request-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M20 6L9 17L4 12" stroke="white" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <span>Request</span>
+                </div>
+                <div class="action-item">
+                    <div class="action-icon payment-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M1 12S5 4 12 4S23 12 23 12S19 20 12 20S1 12 1 12Z" stroke="white"
+                                stroke-width="2" />
+                            <circle cx="12" cy="12" r="3" stroke="white" stroke-width="2" />
+                        </svg>
+                    </div>
+                    <span>Payment</span>
+                </div>
+                <div class="action-item">
+                    <div class="action-icon withdraw-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M17 7L7 17M7 17H17M7 17V7" stroke="white" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <span>Withdraw</span>
+                </div>
+            </div>
+
+            <!-- Services Section -->
+            <div class="services-section">
+                <!-- Mobile Recharge -->
+                <div class="service-row">
+                    <div class="service-item large">
+                        <div class="service-icon-container">
+                            <div class="service-icon mobile-icon">📱</div>
+                        </div>
+                        <div class="service-content">
+                            <h3>Mobile Recharge</h3>
+                            <p>Top up, stay connected</p>
+                        </div>
+                        <span class="new-badge">NEW</span>
+                    </div>
+                    <div class="service-item small">
+                        <div class="service-icon-container">
+                            <div class="service-icon split-icon">🔗</div>
+                        </div>
+                        <div class="service-content">
+                            <h3>Split Pay</h3>
+                        </div>
+                        <span class="new-badge">NEW</span>
+                    </div>
+                </div>
+
+                <!-- Pay Tag & Pay Cards -->
+                <div class="service-row">
+                    <div class="service-item small">
+                        <div class="service-icon-container">
+                            <div class="service-icon tag-icon">🏷️</div>
+                        </div>
+                        <div class="service-content">
+                            <h3>Pay Tag</h3>
+                            <p>Create your unique Pay Tag and receive money</p>
+                        </div>
+                        <span class="new-badge">NEW</span>
+                    </div>
+                    <div class="service-item small" onclick="showAddCard()">
+                        <div class="service-icon-container">
+                            <div class="service-icon card-icon">💳</div>
+                        </div>
+                        <div class="service-content">
+                            <h3>Pay Cards</h3>
+                            <p>Get your own prepaid card for easier transactions</p>
+                        </div>
+                        <span class="new-badge">NEW</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Promotional Banner -->
+            <div class="promo-banner">
+                <div class="promo-left">
+                    <div class="promo-logos">
+                        <img src="assets/logo.png" alt="Ptaho Pay" class="promo-logo">
+                        <div class="partner-logo">SECURE</div>
+                    </div>
+                    <div class="promo-text">
+                        <h2>FAST & SECURE<br>PAYMENTS<br>WITH PTAHO PAY</h2>
+                    </div>
+                </div>
+                <div class="promo-right">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <div class="screen-content">
+                                <div class="mini-logo">📱</div>
+                                <div class="add-money-demo">Add Money</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Get More Section -->
+            <div class="get-more-section">
+                <div class="section-header">
+                    <h3>Get More From Pay</h3>
+                    <a href="#" class="see-all">See All</a>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-navigation">
+            <div class="nav-item active">
+                <div class="nav-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+                    </svg>
+                </div>
+                <span>Home</span>
+                <div class="nav-indicator"></div>
+            </div>
+
+            <div class="center-nav-item" onclick="showAddCard()">
+                <div class="center-button">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+                        <rect x="2" y="6" width="20" height="12" rx="2" stroke="white" stroke-width="1.5" fill="none" />
+                        <rect x="2" y="6" width="20" height="4" rx="2" fill="white" />
+                        <rect x="4" y="14" width="4" height="2" rx="1" fill="white" />
+                        <rect x="10" y="14" width="6" height="2" rx="1" fill="white" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="nav-item">
+                <div class="nav-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92S19.61 16.08 18 16.08z" />
+                    </svg>
+                </div>
+                <span>Transactions</span>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Card Modal -->
+    <div id="cardModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCardModal()">&times;</span>
+            <h2>Add Card</h2>
+            <button class="btn-primary" onclick="showCard()">Add Demo Card</button>
+        </div>
+    </div>
+
+    <!-- Password Modal -->
+    <div id="passwordModal" class="modal">
+        <div class="password-modal-container">
+            <div class="password-modal-header">
+                <div class="password-logo">
+                    <img src="assets/logo.png" alt="Ptaho Pay" class="modal-logo">
+                    <span class="modal-app-name">pay</span>
+                </div>
+                <span class="close" onclick="closePasswordModal()">&times;</span>
+            </div>
+
+            <div class="password-modal-content">
+                <div class="security-icon">
+                    <div class="lock-circle">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="white">
+                            <path
+                                d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6z" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="password-text">
+                    <h2>Enter Card Password</h2>
+                    <p>Please enter your 6-digit password to access your card</p>
+                </div>
+
+                <div class="password-form">
+                    <div class="password-input-wrapper">
+                        <input type="password" id="cardPassword" placeholder="••••••" maxlength="6" autocomplete="off">
+                        <div class="input-underline"></div>
+                    </div>
+                    <div class="password-hint">Enter your 6-digit security PIN</div>
+                </div>
+
+                <button class="password-verify-btn" onclick="verifyPassword()">
+                    <span class="verify-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                        </svg>
+                    </span>
+                    Verify & Continue
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card Display -->
+    <div id="cardDisplay" class="card-container" style="display: none;">
+        <div class="card-wrapper">
+            <!-- Balance Bar Above Card -->
+            <div class="balance-bar-container">
+                <div class="balance-bar-header">
+                    <div class="balance-info">
+                        <span class="balance-label">Card Balance</span>
+                        <span class="balance-value-bar" id="cardBalanceBar">৳ 64,000.00</span>
+                    </div>
+                    <div class="balance-actions">
+                        <button class="balance-action-btn" onclick="addMoney()">
+                            <span class="action-icon">➕</span>
+                            Add Money
+                        </button>
+                        <button class="balance-action-btn" onclick="sendMoney()">
+                            <span class="action-icon">💸</span>
+                            Send
+                        </button>
+                    </div>
+                </div>
+                <div class="balance-progress-bar">
+                    <div class="balance-progress" id="balanceProgress"></div>
+                </div>
+                <div class="balance-limits">
+                    <span class="limit-text">Card Limit: ৳ 1,00,000</span>
+                    <span class="limit-text">Available: ৳ 64,000</span>
+                </div>
+            </div>
+
+            <!-- Card Flip Container -->
+            <div class="card-flip-container" id="cardFlipContainer">
+                <!-- Card Front -->
+                <div class="card-face card-front">
+                    <div class="payment-card">
+                        <!-- Card Background Elements -->
+                        <div class="card-bg-pattern"></div>
+                        <div class="card-shine"></div>
+
+                        <!-- Card Header -->
+                        <div class="card-header-section">
+                            <div class="brand-section">
+                                <div class="brand-logo-container">
+                                    <img src="assets/logo.png" alt="Ptaho Pay" class="brand-logo">
+                                </div>
+                                <div class="brand-details">
+                                    <h3 class="brand-title">Ptaho Pay</h3>
+                                    <span class="card-tier">Premium Card</span>
+                                </div>
+                            </div>
+                            <div class="payment-network">
+                                <div class="visa-badge">VISA</div>
+                                <div class="contactless-icon">📶</div>
+                            </div>
+                        </div>
+
+                        <!-- EMV Chip Section -->
+                        <div class="chip-section">
+                            <div class="emv-chip">
+                                <div class="chip-surface">
+                                    <div class="chip-contacts">
+                                        <div class="contact-row">
+                                            <div class="contact"></div>
+                                            <div class="contact"></div>
+                                            <div class="contact"></div>
+                                        </div>
+                                        <div class="contact-row">
+                                            <div class="contact"></div>
+                                            <div class="contact"></div>
+                                            <div class="contact"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Number Section -->
+                        <div class="number-section">
+                            <div class="card-number-display" id="cardNumber">4532 1234 5678 9012</div>
+                        </div>
+
+                        <!-- Card Information Grid -->
+                        <div class="card-info-grid">
+                            <div class="info-row">
+                                <div class="info-column">
+                                    <div class="field-label">CARDHOLDER NAME</div>
+                                    <div class="field-value cardholder-name" id="cardHolder">MD HDEN ALI LEBU MIA</div>
+                                </div>
+                                <div class="info-column">
+                                    <div class="field-label">VALID THRU</div>
+                                    <div class="field-value expiry-date-front" id="cardExpiryFront">12/28</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Status Section -->
+                        <div class="card-status-section">
+                            <div class="status-indicator active">
+                                <span class="status-dot"></span>
+                                <span class="status-text">ACTIVE</span>
+                            </div>
+                            <div class="card-type-badge">PREMIUM</div>
+                        </div>
+
+                        <!-- Flip Indicator -->
+                        <div class="flip-indicator">
+                            <span class="flip-text">Click to see CVV & Details</span>
+                            <span class="flip-icon">🔄</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Back -->
+                <div class="card-face card-back">
+                    <div class="payment-card card-back-design">
+                        <!-- Card Background Elements -->
+                        <div class="card-bg-pattern"></div>
+                        <div class="card-shine"></div>
+
+                        <!-- Magnetic Strip -->
+                        <div class="magnetic-strip"></div>
+
+                        <!-- Signature Panel -->
+                        <div class="signature-panel">
+                            <div class="signature-label">AUTHORIZED SIGNATURE</div>
+                            <div class="signature-area">
+                                <span class="signature-text">MD HDEN ALI LEBU MIA</span>
+                            </div>
+                            <div class="cvv-section">
+                                <div class="field-label">CVV</div>
+                                <div class="field-value cvv-code-back" id="cardCvvBack">123</div>
+                            </div>
+                        </div>
+
+                        <!-- Back Card Details -->
+                        <div class="back-card-details">
+                            <div class="detail-row">
+                                <div class="detail-item-back">
+                                    <div class="field-label">VALID THRU</div>
+                                    <div class="field-value expiry-date-back" id="cardExpiryBack">12/28</div>
+                                </div>
+                                <div class="detail-item-back">
+                                    <div class="field-label">CARD TYPE</div>
+                                    <div class="field-value">PREMIUM</div>
+                                </div>
+                            </div>
+                            <div class="detail-row">
+                                <div class="detail-item-back">
+                                    <div class="field-label">ISSUED BY</div>
+                                    <div class="field-value">PTAHO PAY</div>
+                                </div>
+                                <div class="detail-item-back">
+                                    <div class="field-label">CUSTOMER SERVICE</div>
+                                    <div class="field-value">+880-1234-567890</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Flip Indicator Back -->
+                        <div class="flip-indicator flip-indicator-back">
+                            <span class="flip-text">Click to see Front</span>
+                            <span class="flip-icon">🔄</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Actions -->
+            <div class="card-actions">
+                <button class="action-btn primary" onclick="sendMoney()">
+                    <span class="btn-icon">💸</span>
+                    Send Money
+                </button>
+                <button class="action-btn secondary" onclick="mobileRecharge()">
+                    <span class="btn-icon">📱</span>
+                    Recharge
+                </button>
+                <button class="action-btn secondary" onclick="makePayment()">
+                    <span class="btn-icon">🛒</span>
+                    Payment
+                </button>
+            </div>
+
+            <!-- Card Timer -->
+            <div class="card-timer-section">
+                <div class="timer-icon">⏰</div>
+                <div class="timer-content">
+                    <h3>Card Activation</h3>
+                    <p>Your card will be activated in <span id="cardTimer">42:00:00</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+
+    <!-- Debug Script for Card Button -->
+    <script>
+        // Ensure card button works
+        window.addEventListener('load', function () {
+            console.log('Page loaded, setting up card button');
+
+            // Find the card button
+            const cardBtn = document.querySelector('.center-nav-item');
+            const centerBtn = document.querySelector('.center-button');
+
+            if (cardBtn) {
+                console.log('Card button found');
+                cardBtn.style.cursor = 'pointer';
+                cardBtn.style.pointerEvents = 'auto';
+
+                // Remove existing onclick and add new one
+                cardBtn.onclick = function () {
+                    console.log('Card button clicked!');
+                    showAddCard();
+                };
+            }
+
+            if (centerBtn) {
+                console.log('Center button found');
+                centerBtn.style.cursor = 'pointer';
+                centerBtn.onclick = function (e) {
+                    e.stopPropagation();
+                    console.log('Center button clicked!');
+                    showAddCard();
+                };
+            }
+        });
+    </script>
+</body>
+
+</html>

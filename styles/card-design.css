@@ -1,0 +1,1261 @@
+/* Premium Card Design CSS */
+
+/* Card Container */
+.card-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.9) 0%, rgba(26, 35, 126, 0.4) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.card-wrapper {
+    width: 100%;
+    max-width: 360px;
+    animation: cardEntrance 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    perspective: 1000px;
+}
+
+/* Card Flip Container */
+.card-flip-container {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.card-flip-container.flipped {
+    transform: rotateY(180deg);
+}
+
+/* Card Faces */
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.card-front {
+    z-index: 2;
+}
+
+.card-back {
+    transform: rotateY(180deg);
+    z-index: 1;
+}
+
+@keyframes cardEntrance {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) rotateY(15deg) translateY(40px);
+        filter: blur(5px);
+    }
+    60% {
+        opacity: 0.8;
+        transform: scale(1.02) rotateY(-2deg) translateY(-5px);
+        filter: blur(1px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotateY(0deg) translateY(0);
+        filter: blur(0px);
+    }
+}
+
+@keyframes fadeOut {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+}
+
+/* Main Card */
+.payment-card {
+    width: 100%;
+    height: 240px;
+    background: linear-gradient(135deg, 
+        #1e3c72 0%, 
+        #2a5298 25%, 
+        #4A90E2 50%, 
+        #357ABD 75%, 
+        #2E5B8A 100%);
+    border-radius: 16px;
+    padding: 20px;
+    color: white;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        0 10px 30px rgba(74, 144, 226, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Card Background Elements */
+.card-bg-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 50%),
+        linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.03) 50%, transparent 70%);
+    z-index: 1;
+}
+
+.card-shine {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(255, 255, 255, 0.1) 45deg,
+        transparent 90deg,
+        rgba(255, 255, 255, 0.05) 180deg,
+        transparent 270deg
+    );
+    animation: cardShine 4s linear infinite;
+    z-index: 1;
+}
+
+@keyframes cardShine {
+    0% { transform: rotate(0deg); opacity: 0.3; }
+    50% { opacity: 0.8; }
+    100% { transform: rotate(360deg); opacity: 0.3; }
+}
+
+/* Card Header Section */
+.card-header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 3;
+}
+
+.brand-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo-container {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.brand-logo {
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+}
+
+.brand-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.brand-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    margin: 0;
+    line-height: 1;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.card-tier {
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.8);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-weight: 600;
+}
+
+.payment-network {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.visa-badge {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    color: #1a237e;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.contactless-icon {
+    font-size: 16px;
+    opacity: 0.8;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+}
+
+/* EMV Chip Section */
+.chip-section {
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 3;
+}
+
+.emv-chip {
+    width: 45px;
+    height: 32px;
+    background: linear-gradient(145deg, 
+        #FFD700 0%, 
+        #FFED4E 25%, 
+        #FFF176 50%, 
+        #FFED4E 75%, 
+        #FFD700 100%);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.8);
+    position: relative;
+}
+
+.chip-surface {
+    width: 36px;
+    height: 24px;
+    background: linear-gradient(145deg, #E6C200, #FFD700);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.chip-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.contact-row {
+    display: flex;
+    gap: 2px;
+}
+
+.contact {
+    width: 4px;
+    height: 3px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 0.5px;
+}
+
+.contact-row:nth-child(1) .contact:nth-child(2) {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.contact-row:nth-child(2) .contact:nth-child(1),
+.contact-row:nth-child(2) .contact:nth-child(3) {
+    background: rgba(0, 0, 0, 0.25);
+}
+
+/* Card Number Section */
+.number-section {
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 3;
+}
+
+.card-number-display {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', 'Courier New', monospace;
+    color: white;
+    text-shadow: 
+        0 2px 4px rgba(0, 0, 0, 0.4),
+        0 1px 2px rgba(0, 0, 0, 0.3);
+    line-height: 1.2;
+}
+
+/* Card Information Grid */
+.card-info-grid {
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 3;
+}
+
+.info-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-column.full-width {
+    width: 100%;
+}
+
+.field-label {
+    font-size: 8px;
+    color: rgba(255, 255, 255, 0.8);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 4px;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.field-value {
+    color: white;
+    font-weight: 600;
+    line-height: 1.3;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.cardholder-name {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+/* Card Details Row */
+.card-details-row {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 8px;
+    position: relative;
+    z-index: 3;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.detail-item {
+    display: flex !important;
+    flex-direction: column;
+    flex: 1;
+    min-height: 45px;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative;
+    z-index: 9999;
+}
+
+/* Expiry Date Styles */
+.expiry-item {
+    min-height: 45px !important;
+}
+
+.expiry-date,
+#cardExpiry {
+    font-family: 'Courier New', monospace !important;
+    font-size: 13px !important;
+    letter-spacing: 1px !important;
+    font-weight: 700 !important;
+    margin-top: 4px !important;
+    color: white !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4) !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    z-index: 9999 !important;
+}
+
+/* CVV Styles */
+.cvv-item {
+    min-height: 45px !important;
+}
+
+.cvv-code,
+#cardCvv {
+    font-family: 'Courier New', monospace !important;
+    font-size: 13px !important;
+    letter-spacing: 2px !important;
+    font-weight: 800 !important;
+    color: white !important;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%) !important;
+    padding: 6px 8px !important;
+    border-radius: 8px !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    text-align: center !important;
+    backdrop-filter: blur(10px) !important;
+    box-shadow: 
+        0 3px 10px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+    margin-top: 4px !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5) !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    z-index: 9999 !important;
+}
+
+/* Balance Styles */
+.balance-item {
+    flex: 1.5 !important;
+    background: linear-gradient(135deg, 
+        rgba(255, 215, 0, 0.2) 0%, 
+        rgba(255, 193, 7, 0.15) 100%) !important;
+    border: 2px solid rgba(255, 215, 0, 0.4) !important;
+    border-radius: 10px !important;
+    padding: 8px 10px !important;
+    backdrop-filter: blur(15px) !important;
+    box-shadow: 
+        0 4px 15px rgba(255, 215, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+    min-height: 45px !important;
+}
+
+.balance-amount,
+#cardBalance {
+    font-size: 14px !important;
+    color: #FFD700 !important;
+    font-weight: 800 !important;
+    font-family: 'Courier New', monospace !important;
+    letter-spacing: 1px !important;
+    text-shadow: 
+        0 2px 4px rgba(0, 0, 0, 0.5),
+        0 0 15px rgba(255, 215, 0, 0.7),
+        0 0 25px rgba(255, 215, 0, 0.4) !important;
+    margin-top: 4px !important;
+    animation: balanceGlow 2s ease-in-out infinite !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    z-index: 9999 !important;
+}
+
+/* Balance Glow Animation */
+@keyframes balanceGlow {
+    0%, 100% { 
+        text-shadow: 
+            0 3px 6px rgba(0, 0, 0, 0.6),
+            0 0 25px rgba(255, 215, 0, 0.9),
+            0 0 40px rgba(255, 215, 0, 0.6);
+        transform: scale(1);
+    }
+    50% { 
+        text-shadow: 
+            0 3px 6px rgba(0, 0, 0, 0.6),
+            0 0 35px rgba(255, 215, 0, 1),
+            0 0 50px rgba(255, 215, 0, 0.8);
+        transform: scale(1.02);
+    }
+}
+
+/* Card Actions */
+.card-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.action-btn {
+    flex: 1;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.action-btn.primary {
+    background: #4A90E2;
+    color: white;
+}
+
+.action-btn.secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.action-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Card Timer Section */
+.card-timer-section {
+    margin-top: 20px;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.timer-icon {
+    font-size: 24px;
+    opacity: 0.8;
+}
+
+.timer-content h3 {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+}
+
+.timer-content p {
+    margin: 0;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+#cardTimer {
+    color: #FFD700;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+}
+
+/* Enhanced Hover Effects */
+.payment-card:hover {
+    transform: translateY(-8px) scale(1.03) rotateX(5deg);
+    box-shadow: 
+        0 30px 100px rgba(0, 0, 0, 0.6),
+        0 15px 40px rgba(74, 144, 226, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.payment-card:hover .card-shine {
+    opacity: 0.8;
+    animation: shineMove 2s ease-in-out infinite;
+}
+
+@keyframes shineMove {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.1); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+    .card-wrapper {
+        max-width: 340px;
+    }
+    
+    .payment-card {
+        height: 220px;
+        padding: 18px;
+    }
+    
+    .card-number-display {
+        font-size: 16px;
+        letter-spacing: 1.5px;
+    }
+    
+    .cardholder-name {
+        font-size: 11px;
+    }
+    
+    .expiry-date,
+    .cvv-code,
+    #cardExpiry,
+    #cardCvv {
+        font-size: 12px !important;
+    }
+    
+    .balance-amount,
+    #cardBalance {
+        font-size: 13px !important;
+    }
+    
+    .card-header-section {
+        margin-bottom: 10px;
+    }
+    
+    .chip-section {
+        margin-bottom: 12px;
+    }
+    
+    .number-section {
+        margin-bottom: 12px;
+    }
+    
+    .card-info-grid {
+        margin-bottom: 6px;
+    }
+    
+    .card-details-row {
+        gap: 8px;
+    }
+    
+    .emv-chip {
+        width: 38px;
+        height: 26px;
+    }
+    
+    .chip-surface {
+        width: 30px;
+        height: 18px;
+    }
+    
+    .detail-item.balance-item {
+        padding: 6px 8px;
+    }
+    
+    .detail-item {
+        min-height: 40px;
+    }
+}
+
+/* Action Modal Styles */
+.action-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 20px;
+}
+
+.action-modal-content {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.action-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.action-modal-header h3 {
+    margin: 0;
+    color: #333;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.action-close {
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+    line-height: 1;
+}
+
+.action-close:hover {
+    color: #333;
+}
+
+.action-modal-body p {
+    color: #666;
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
+.demo-notice {
+    background: #f8f9fa;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    border-left: 4px solid #4A90E2;
+}
+
+.demo-notice strong {
+    color: #4A90E2;
+}
+
+.btn-primary {
+    background: #4A90E2;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: #357ABD;
+    transform: translateY(-1px);
+}/* Card 
+Back Design */
+.card-back-design {
+    background: linear-gradient(135deg, 
+        #2E5B8A 0%, 
+        #357ABD 25%, 
+        #4A90E2 50%, 
+        #2a5298 75%, 
+        #1e3c72 100%);
+}
+
+/* Magnetic Strip */
+.magnetic-strip {
+    width: 100%;
+    height: 40px;
+    background: linear-gradient(135deg, #000000 0%, #333333 50%, #000000 100%);
+    margin: 15px 0;
+    position: relative;
+    z-index: 3;
+}
+
+.magnetic-strip::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        rgba(255, 255, 255, 0.1) 1px,
+        transparent 2px
+    );
+}
+
+/* Signature Panel */
+.signature-panel {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+    padding: 12px;
+    margin: 15px 0;
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.signature-label {
+    font-size: 7px;
+    color: #333;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.signature-area {
+    flex: 1;
+    margin-right: 15px;
+}
+
+.signature-text {
+    font-size: 10px;
+    color: #333;
+    font-weight: 600;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.cvv-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 60px;
+}
+
+.cvv-code-back {
+    font-family: 'Courier New', monospace !important;
+    font-size: 16px !important;
+    font-weight: 900 !important;
+    color: #333 !important;
+    background: white !important;
+    padding: 6px 10px !important;
+    border-radius: 4px !important;
+    border: 2px solid #4A90E2 !important;
+    text-align: center !important;
+    letter-spacing: 2px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+    margin-top: 4px !important;
+}
+
+/* Back Card Details */
+.back-card-details {
+    position: relative;
+    z-index: 3;
+    margin-top: 20px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.detail-item-back {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-item-back .field-label {
+    font-size: 7px;
+    color: rgba(255, 255, 255, 0.8);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 3px;
+    font-weight: 700;
+}
+
+.detail-item-back .field-value {
+    font-size: 10px;
+    color: white;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.expiry-date-back {
+    font-family: 'Courier New', monospace !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px !important;
+}
+
+/* Front Balance Item */
+.balance-item-front {
+    flex: 1 !important;
+    background: linear-gradient(135deg, 
+        rgba(255, 215, 0, 0.3) 0%, 
+        rgba(255, 193, 7, 0.25) 100%) !important;
+    border: 3px solid rgba(255, 215, 0, 0.6) !important;
+    border-radius: 15px !important;
+    padding: 15px 20px !important;
+    backdrop-filter: blur(20px) !important;
+    box-shadow: 
+        0 8px 25px rgba(255, 215, 0, 0.4),
+        inset 0 3px 0 rgba(255, 255, 255, 0.5) !important;
+    min-height: 60px !important;
+    text-align: center;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    z-index: 9999 !important;
+}
+
+.balance-item-front .field-label {
+    font-size: 10px !important;
+    margin-bottom: 8px !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5) !important;
+}
+
+.balance-item-front .balance-amount,
+.balance-item-front #cardBalanceFront {
+    font-size: 20px !important;
+    font-weight: 900 !important;
+    color: #FFD700 !important;
+    font-family: 'Courier New', monospace !important;
+    letter-spacing: 1.5px !important;
+    text-shadow: 
+        0 3px 6px rgba(0, 0, 0, 0.6),
+        0 0 25px rgba(255, 215, 0, 1),
+        0 0 35px rgba(255, 215, 0, 0.8) !important;
+    animation: balanceGlow 2s ease-in-out infinite !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    z-index: 9999 !important;
+}
+
+/* Flip Indicator */
+.flip-indicator {
+    position: absolute;
+    bottom: 10px;
+    right: 15px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 6px 10px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    z-index: 10;
+    transition: all 0.3s ease;
+}
+
+.flip-indicator:hover {
+    background: rgba(0, 0, 0, 0.5);
+    transform: scale(1.05);
+}
+
+.flip-text {
+    font-size: 8px;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.flip-icon {
+    font-size: 12px;
+    animation: flipPulse 2s ease-in-out infinite;
+}
+
+.flip-indicator-back {
+    bottom: 15px;
+    left: 15px;
+    right: auto;
+}
+
+@keyframes flipPulse {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.2) rotate(180deg); }
+}
+
+/* Enhanced Hover Effects for Flip */
+.card-flip-container:hover .flip-indicator {
+    background: rgba(74, 144, 226, 0.4);
+    border: 1px solid rgba(74, 144, 226, 0.6);
+}
+
+.card-flip-container:hover .flip-icon {
+    animation: flipPulse 1s ease-in-out infinite;
+}
+
+/* Mobile Responsive for Flip */
+@media (max-width: 480px) {
+    .flip-indicator {
+        bottom: 8px;
+        right: 12px;
+        padding: 4px 8px;
+    }
+    
+    .flip-text {
+        font-size: 7px;
+    }
+    
+    .flip-icon {
+        font-size: 10px;
+    }
+    
+    .signature-panel {
+        padding: 8px;
+        margin: 10px 0;
+    }
+    
+    .cvv-code-back {
+        font-size: 14px !important;
+        padding: 4px 8px !important;
+    }
+    
+    .detail-item-back .field-value {
+        font-size: 9px;
+    }
+}/* Bal
+ance Bar Above Card */
+.balance-bar-container {
+    background: linear-gradient(135deg, 
+        rgba(74, 144, 226, 0.1) 0%, 
+        rgba(74, 144, 226, 0.05) 100%);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(74, 144, 226, 0.2);
+    box-shadow: 0 8px 32px rgba(74, 144, 226, 0.1);
+}
+
+.balance-bar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.balance-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.balance-label {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.balance-value-bar {
+    font-size: 24px;
+    color: #FFD700;
+    font-weight: 900;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(255, 215, 0, 0.5);
+}
+
+.balance-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.balance-action-btn {
+    background: rgba(74, 144, 226, 0.2);
+    border: 1px solid rgba(74, 144, 226, 0.4);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.balance-action-btn:hover {
+    background: rgba(74, 144, 226, 0.3);
+    border-color: rgba(74, 144, 226, 0.6);
+    transform: translateY(-1px);
+}
+
+.balance-action-btn .action-icon {
+    font-size: 12px;
+}
+
+/* Balance Progress Bar */
+.balance-progress-bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.balance-progress {
+    height: 100%;
+    background: linear-gradient(90deg, #FFD700 0%, #FFA500 100%);
+    border-radius: 3px;
+    width: 64%;
+    transition: width 0.8s ease;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.balance-limits {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.limit-text {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 500;
+}
+
+/* Improved Card Info Grid */
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.info-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.expiry-date-front {
+    font-family: 'Courier New', monospace !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px !important;
+    color: white !important;
+}
+
+/* Card Status Section */
+.card-status-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    position: relative;
+    z-index: 3;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0, 255, 0, 0.1);
+    padding: 4px 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 255, 0, 0.3);
+}
+
+.status-indicator.active .status-dot {
+    width: 8px;
+    height: 8px;
+    background: #00FF00;
+    border-radius: 50%;
+    animation: statusPulse 2s ease-in-out infinite;
+    box-shadow: 0 0 8px rgba(0, 255, 0, 0.6);
+}
+
+.status-text {
+    font-size: 9px;
+    color: #00FF00;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.card-type-badge {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    color: #333;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 9px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+}
+
+@keyframes statusPulse {
+    0%, 100% { 
+        opacity: 1; 
+        transform: scale(1); 
+    }
+    50% { 
+        opacity: 0.7; 
+        transform: scale(1.2); 
+    }
+}
+
+/* Enhanced Card Layout */
+.payment-card {
+    padding: 18px;
+}
+
+.card-header-section {
+    margin-bottom: 10px;
+}
+
+.chip-section {
+    margin-bottom: 12px;
+}
+
+.number-section {
+    margin-bottom: 12px;
+}
+
+.card-info-grid {
+    margin-bottom: 6px;
+}
+
+/* Mobile Responsive for Balance Bar */
+@media (max-width: 480px) {
+    .balance-bar-container {
+        padding: 12px;
+        margin-bottom: 12px;
+    }
+    
+    .balance-bar-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .balance-value-bar {
+        font-size: 20px;
+    }
+    
+    .balance-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .balance-action-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 6px 8px;
+        font-size: 10px;
+    }
+    
+    .info-row {
+        gap: 12px;
+    }
+    
+    .card-status-section {
+        margin-top: 8px;
+    }
+}
+
+/* Add Money Function */
+function addMoney() {
+    showActionModal('Add Money', 'Select your preferred method to add money to your account.');
+}
